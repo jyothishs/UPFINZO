@@ -1,0 +1,95 @@
+@use './variables' as *;
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+@mixin primary-btn
+{
+    padding: 10px 25px;
+    min-width: 194px;
+    width: fit-content;
+    height: 52px;
+    font-size: 16px;
+    font-weight: 400;
+    border: 1px solid #8b01f8;
+    background: linear-gradient(90deg, #8C01FA, #000000);
+    background-size: 200% 100%;
+    background-size: 104% 93%;
+    background-position: 0% 50%;
+    transition: background-size 0.6s ease;
+    border-radius: 50px;
+    color: #fff;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+    position: relative;
+    padding-right: 52px;
+    
+    span {
+        height: 11px;
+        width: 16px;
+        background-image: url(../../assets/images/right-arrow.svg);
+        background-color: inherit;
+        background-position: 0;
+        background-size: 16px;
+        transition: .2s ease-out;
+          position: absolute;
+       right: 22px;
+    }
+     &:hover{
+        
+          background-size: 200% 100%;
+      span
+      {
+        background-position: 16px;
+      }
+   
+    }
+       @include respond(mobile)
+      {
+            padding: 10px 13px;
+            min-width: 140px;
+            height: 42px;
+            font-size: 13px;
+            padding-right: 33px;
+
+            span
+            {
+                height: 7px;
+                width: 16px;
+                background-size: 16px;
+                right: 12px;
+            }
+      }
+}
+
+
+@mixin respond($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: $mobile) { @content; }
+  }
+
+  @if $breakpoint == tablet {
+    @media (max-width: $tablet) { @content; }
+  }
+
+  @if $breakpoint == laptop {
+    @media (max-width: $laptop) { @content; }
+  }
+
+  @if $breakpoint == desktop {
+    @media (max-width: $desktop) { @content; }
+  }
+    @if $breakpoint == lg {
+    @media (max-width: $large) { @content; }
+  }
+}

@@ -1,0 +1,102 @@
+@use "../../styles/abstracts/mixins" as *;
+
+.HeroSection {
+  height: 695px;
+  background-color: #000;
+  position: relative;
+
+  @include respond(tablet) {
+    height: 540px;
+  }
+  .heroBg {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    width: 100%;
+    z-index: 1;
+  }
+  .container {
+    height: 100%;
+    position: relative;
+    z-index: 9;
+    .heroContent {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 97px;
+      @include respond(tablet) {
+        padding-top: 96px;
+      }
+      h1 {
+        font-size: 64px;
+        color: #fff;
+        text-align: center;
+        font-weight: 400;
+        padding-bottom: 30px;
+        line-height: 1.2;
+        max-width: 1450px;
+
+        span {
+          background: linear-gradient(90deg, #00fff3, #ab5eff);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+
+        @include respond(laptop) {
+          font-size: 49px;
+        }
+        @include respond(tablet) {
+          font-size: 35px;
+        }
+        @include respond(mobile) {
+          font-size: 32px;
+        }
+      }
+      p {
+        font-size: 22px;
+        color: #fff;
+        font-weight: 400;
+        max-width: 995px;
+        text-align: center;
+        margin-bottom: 48px;
+        @include respond(laptop) {
+          font-size: 20px;
+        }
+        @include respond(tablet) {
+          font-size: 17px;
+        }
+        @include respond(mobile) {
+          font-size: 15px;
+        }
+      }
+      .cta {
+        display: flex;
+        gap: 32px;
+        .cta-btn {
+          @include primary-btn;
+        }
+        .readBtn {
+          border: 1px solid transparent;
+          background:
+            linear-gradient(#181414, #000000),
+            linear-gradient(90deg, #ba9cff, #300056);
+          background-origin: padding-box, border-box, border-box !important;
+          background-clip: padding-box, border-box, border-box !important;
+          background-size: cover !important;
+          background-position: center !important;
+          position: relative;
+          width: fit-content;
+          min-width: 162px;
+          &:hover {
+            background:
+              linear-gradient(#181414, #000000),
+              linear-gradient(90deg, #300056, #ba9cff);
+          }
+        }
+      }
+    }
+  }
+}

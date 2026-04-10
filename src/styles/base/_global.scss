@@ -1,0 +1,38 @@
+@use '../abstracts/variables' as *; 
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+  font-family: $font-primary !important;
+  background-color: #000;
+  color: #fff;
+  font-weight: 400;
+}
+section
+{
+  overflow: hidden;
+}
+.container
+{
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $gap-mobile;
+  padding-right: $gap-mobile;
+
+  @media (min-width: $tablet) {
+    padding-left: $gap-tablet;
+    padding-right: $gap-tablet;
+  }
+
+  @media (min-width: $desktop) {
+    padding-left: $gap-laptop;
+    padding-right: $gap-laptop;
+  }
+
+  @media (min-width: $x-large) {
+    padding-left: $gap-desktop-large;
+    padding-right: $gap-desktop-large;
+    max-width: 1920px; 
+  }
+}

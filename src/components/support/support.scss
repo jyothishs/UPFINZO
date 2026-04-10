@@ -1,0 +1,109 @@
+@use "../../styles/abstracts/mixins" as *;
+
+.support {
+  padding: 121px 0;
+  background: linear-gradient(90deg, #000000, #1a0826, #081a1e);
+  background-size: 300% 300%;
+  animation: gradientMove 6s ease infinite;
+  position: relative;
+  &::before {
+    content: "";
+    background: linear-gradient(180deg, #000000, rgb(0 0 0 / 0%));
+    width: 100%;
+    display: block;
+    position: absolute;
+    height: 200px;
+    top: 0;
+  }
+  &::after {
+    content: "";
+    background: linear-gradient(0deg, #000000, rgb(0 0 0 / 0%));
+    width: 100%;
+    display: block;
+    position: absolute;
+    height: 200px;
+    bottom: 0;
+  }
+  @keyframes gradientMove {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  .headSupport {
+    h3 {
+      text-align: center;
+      font-size: 36px;
+      color: #37ccf7;
+    }
+    h2 {
+      text-align: center;
+      font-size: 96px;
+      font-weight: 400;
+      padding-bottom: 72px;
+      span {
+        background: linear-gradient(90deg, #714dff, #9c83ff, #e151ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+      }
+
+      @include respond(lg) {
+        font-size: 60px;
+      }
+      @include respond(tablet) {
+        font-size: 45px;
+      }
+      @include respond(mobile) {
+        font-size: 35px;
+      }
+    }
+  }
+  .marquee-viewport {
+    overflow: visible !important;
+    .marquee-track {
+      display: flex;
+      gap: 30px;
+      will-change: transform;
+      margin-bottom: 18px;
+
+      .marquee-card {
+        background-color: #3434349e;
+        border-radius: 10px;
+        padding: 30px 30px;
+        width: 400px;
+        @include respond(tablet) {
+          width: 300px;
+        }
+        &__header {
+          background: linear-gradient(8deg, #8c01fa, #19fb9b);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          font-size: 30px;
+          text-align: center;
+          @include respond(tablet) {
+            font-size: 20px;
+          }
+        }
+        &__paragraph {
+          font-size: 22px;
+          color: #ffffffcc;
+          text-align: center;
+          @include respond(tablet) {
+            font-size: 14px;
+          }
+        }
+        &__link {
+          display: inline;
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}

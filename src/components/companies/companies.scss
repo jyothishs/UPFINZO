@@ -1,0 +1,33 @@
+@use "../../styles/abstracts/mixins" as *;
+
+.sectionCompany {
+  h3 {
+    font-size: 20px;
+    color: #37ccf7;
+    text-align: center;
+    font-weight: 400;
+    padding-bottom: 32px;
+
+    @include respond(tablet) {
+      font-size: 17px;
+    }
+  }
+  .companyLogo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    img {
+      width: 118px;
+
+      @include respond(tablet) {
+        width: 105px;
+      }
+    }
+    @include respond(desktop) {
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: 60px;
+      row-gap: 19px;
+    }
+  }
+}

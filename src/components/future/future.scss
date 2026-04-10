@@ -1,0 +1,72 @@
+@use "../../styles/abstracts/mixins" as *;
+
+.futureSec {
+  position: relative;
+  padding: 92px 0;
+  .bgFuture {
+    position: absolute;
+    z-index: 1;
+    top: -24px;
+  }
+  .content {
+    max-width: 962px;
+    margin: 0 auto;
+    z-index: 9;
+    position: relative;
+
+    h2 {
+      font-size: 96px;
+      font-weight: 300;
+      text-align: center;
+      line-height: 1.2;
+
+      @include respond(lg) {
+        font-size: 60px;
+      }
+      @include respond(desktop) {
+        font-size: 45px;
+      }
+      @include respond(tablet) {
+        font-size: 45px;
+      }
+      @include respond(mobile) {
+        font-size: 35px;
+      }
+
+      span {
+        background: linear-gradient(90deg, #714dff, #9c83ff, #e151ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+      }
+    }
+    .cta {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-top: 90px;
+      .cta-btn {
+        @include primary-btn;
+      }
+      .readBtn {
+        border: 1px solid transparent;
+        background:
+          linear-gradient(#181414, #000000),
+          linear-gradient(90deg, #ba9cff, #300056);
+        background-origin: padding-box, border-box, border-box !important;
+        background-clip: padding-box, border-box, border-box !important;
+        background-size: cover !important;
+        background-position: center !important;
+        position: relative;
+        width: fit-content;
+        min-width: 162px;
+        &:hover {
+          background:
+            linear-gradient(#181414, #000000),
+            linear-gradient(90deg, #300056, #ba9cff);
+        }
+      }
+    }
+  }
+}

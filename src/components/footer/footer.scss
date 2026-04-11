@@ -3,7 +3,14 @@
 .footer-container {
   color: #ffffff;
   padding: 60px 0% 20px;
+.logoFooter {
+    margin-bottom: 16px;
 
+    img
+    {
+      width: 203px;
+    }
+}
   .footer-content {
     display: grid;
     grid-template-columns: 3fr 3fr 1fr;

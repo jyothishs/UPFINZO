@@ -4,6 +4,7 @@ import fb from '../../assets/images/fb.png';
 import x from '../../assets/images/x.png';
 import insta from '../../assets/images/insta.png';
 import linkdin from '../../assets/images/LindedIn.png';
+import logo from '../../assets/images/logo.svg';
 
 import './footer.scss';
 
@@ -20,8 +21,9 @@ const Footer = () => {
 
        
                 <div className="footer-brand">
-          <h2 className="logo">Uz<span>O</span>Fin</h2>
-          <p className="tagline">Connect. Control. Comply</p>
+         <div className="logoFooter">
+          <img src={logo} alt="logo upfinzo" />
+         </div>
           <p className="description">
             Experience the new age of payments with UzOFin and explore 
             new growth opportunities to reach greater heights.
